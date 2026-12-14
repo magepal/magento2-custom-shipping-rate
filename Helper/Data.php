@@ -63,7 +63,7 @@ class Data extends AbstractHelper
                 if ($this->isJson($configData)) {
                     $arrayValues = (array) json_decode($configData, true);
                 } else {
-                    $arrayValues = (array) array_values(unserialize($configData));
+                    $arrayValues = (array) array_values(unserialize($configData, ['allowed_classes' => false]));
                 }
             }
 
